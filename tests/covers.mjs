@@ -1,0 +1,16 @@
+import assert from 'node:assert/strict';
+import {applyCovers} from '../js/redaction.js';
+import {parse} from '../vendor/exifr/src/bundles/full.mjs';
+import {readFile} from 'node:fs/promises';
+const painted = [];
+const context = {fillRect(...rectangle) { painted.push(rectangle); }};
+applyCovers(context, [], 1000, 650);
+assert.equal(painted.length, 0);
+applyCovers(context, [{x:20,y:40,width:60,height:15}], 1000, 650);
+assert.deepEqual(painted, [[200,260,600,98]]);
+assert.equal(context.fillStyle, '#172420');
+const certificate = await readFile(new URL('../assets/practice-certificate.jpg', import.meta.url));
+const detected = await parse(certificate);
+assert.equal(detected?.Model, undefined);
+assert.equal(detected?.latitude, undefined);
+console.log('PASS: practice certificate, empty cover list, opaque cover color and full-resolution bounds.');

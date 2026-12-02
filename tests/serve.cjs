@@ -1,0 +1,4 @@
+// Optional development server; Live Server is the recommended student workflow.
+const http=require('http'),fs=require('fs'),path=require('path');
+const root=path.resolve(__dirname,'..');
+http.createServer((req,res)=>{let p;try{p=path.resolve(root,'.'+decodeURIComponent(req.url.split('?')[0]));}catch{res.writeHead(400).end();return;}if(p!==root&&!p.startsWith(root+path.sep)){res.writeHead(403).end();return;}if(p===root)p=path.join(root,'index.html');fs.readFile(p,(err,data)=>{if(err){res.writeHead(404).end('Not found');return;}const type={'.html':'text/html','.css':'text/css','.js':'text/javascript','.mjs':'text/javascript','.jpg':'image/jpeg','.png':'image/png'}[path.extname(p)]||'text/plain';res.writeHead(200,{'Content-Type':type,'Cache-Control':'no-store'});res.end(data);});}).listen(5501,'127.0.0.1',()=>console.log('Photo Privacy Detective: http://127.0.0.1:5501'));
