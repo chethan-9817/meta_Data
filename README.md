@@ -73,10 +73,6 @@ The landscape is an original programmatically drawn illustration created for thi
 
 Runtime dependency: **exifr 7.1.3**, Mike Kovarik, MIT license. Official source and current documentation: https://github.com/MikeKovarik/exifr . The complete source modules are vendored under `vendor/exifr` at commit `6cbf6e921688faf7723e1f2e0b9e672d1f0aa21c`; the original license is retained. No CDN is contacted at runtime. Source modules are used instead of a minified distribution so the dependency is locally available and inspectable. Documentation reviewed 1 December 2026, including `reviveValues`, `silentErrors`, segment options and worker usage.
 
-## College viva explanation
-
-“My project shows that a photo file can contain extra details beyond the picture. JavaScript reads a local JPEG with a metadata parser and explains fields like camera model, capture time and GPS. To clean it, I draw its correctly oriented pixels on a canvas and export a new JPEG. I scan that exact new file again and compare the results before enabling download. Everything happens in the browser. It reduces common metadata exposure, but cannot remove private information that is visible in the picture.”
-
 See `TESTING.md` for executed checks and remaining verification limits.
 
 ## Shared certificates and visible covers
