@@ -54,3 +54,13 @@ header { padding-block: 17px; }
 .brand-icon::before { content: ""; position: absolute; inset: 7px; border: 2px solid #e3f4d8; border-radius: 50%; }
 .brand-icon::after { content: ""; position: absolute; width: 5px; height: 5px; background: var(--amber); border-radius: 50%; right: 6px; top: 6px; }
 .panel { box-shadow: 0 5px 18px rgb(36 65 48 / 5%); border-radius: 16px; }
+
+.intro { gap: clamp(24px, 6vw, 80px); padding-block: 42px 22px; }
+.intro h1 { font-size: clamp(42px, 5.5vw, 70px); line-height: 1.02; }
+.guide { background: var(--mint); padding: 0; overflow: hidden; border: 1px solid var(--line); }
+.print-mat { padding: 20px 26px 14px; background: repeating-linear-gradient(135deg,#d5e6dc 0 1px,transparent 1px 12px); }
+.print-mat img { display: block; margin: auto; width: min(78%, 205px); height: auto; transform: rotate(-3deg); box-shadow: 0 6px 12px #284e3829; }
+.guide-body { padding: 15px 22px 20px; }
+.guide-body h2 { font-size: 1.3rem; margin: 0; }
+.guide-body p { margin: 4px 0 10px; }
+.guide-body button { padding: 8px 12px; font-size: .88rem; }
