@@ -42,9 +42,15 @@ flowchart TD
 
 ## Failures and resource lifetime
 
-- If a worker fails or exceeds ten seconds, the app reports a scan error. A failed original scan disables cleaning. A failed export check leaves the download unavailable.
+- If a metadata worker fails or exceeds ten seconds, the app reports a scan error. A failed original scan disables cleaning. A failed export check leaves the download unavailable.
 - Adding or undoing a cover invalidates the previous download. The user creates a fresh export to include the edit.
 - Replacing or clearing a photo closes its bitmap and revokes the preview and download URLs. Each worker terminates after its scan or timeout.
 - The verification checks supported metadata and image dimensions. The user reviews the exported preview to confirm that covers conceal every intended detail.
 
 For setup and supported formats, see the [README](README.md). For the checks that exercise these paths, see the [testing guide](TESTING.md).
+
+## Visible privacy review
+
+After decoding, `js/visible-review.js` draws an oriented preview up to 960 pixels on its longest side and transfers its pixel buffer to a separate worker. `js/visible-worker.js` checks for frontal faces and a QR code using local jsfeat and jsQR bundles. `js/text-regions.js` groups contrasting strokes into candidate text lines. The worker returns region types and percentage coordinates. QR payloads stay inside the worker. A visual scan failure or 15-second timeout leaves manual review available.
+
+The review numbers the regions on the preview. Choosing **Cover area** passes a rectangle to the existing cover editor. Only accepted or manually drawn covers are painted onto the exported JPEG.

@@ -40,3 +40,4 @@ button:hover, .button:hover { filter: brightness(.95); }
   .guide, .upload { padding: 20px; }
   .intro h1 { font-size: 42px; }
 }
+/* Accessible findings match numbered marks on the photo. */ #risk-preview{display:block;max-width:100%;height:auto;max-height:65vh;margin:1rem auto} #risk-list{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:12px} #risk-list li{padding:16px;background:#f6f7ef;border-radius:12px} #risk-list p{font-size:14px} #risk-status{font-weight:600}

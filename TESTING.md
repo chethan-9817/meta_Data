@@ -47,3 +47,7 @@ The fixtures are synthetic and safe to share. Pillow is only needed to regenerat
 Executed the existing Node metadata suite and `node tests/covers.mjs`. Both passed. The latter checks the practice certificate, opaque fill, empty cover list and cover coordinates at export resolution. Pillow independently decoded the 1000 × 650 practice JPEG and confirmed it has no EXIF. The packaging check verified control IDs, unique markup IDs, assets and ZIP integrity.
 
 For an end-to-end check, open the practice certificate, cover its name, create a cleaned copy and inspect the downloaded JPEG. Undo the cover and confirm the previous download disappears until another export. Try the same flow using the percent inputs and Tab. Browser rendering and export remain unverified in this environment.
+
+## Visible privacy review
+
+Ran python tests/check-visible.py against the actual worker scripts using decoded image pixels. A plain gray image yielded zero findings. An independently generated QR code was located at its expected coordinates. Generated lettering and text on the bundled practice certificate were localized at their expected positions. Existing metadata and cover-coordinate tests passed. These are functional checks on synthetic images, not measured real-world precision or recall. Frontal-face accuracy and the new UI-to-download flow have not been verified in a browser.
