@@ -1,13 +1,13 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' blob: data:; connect-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'"><title>Photo Privacy Detective</title><link rel="stylesheet" href="css/styles.css"><link rel="stylesheet" href="css/light.css"><script type="module" src="js/app.js"></script></head>
-<body><header><a class="brand" href="./"><span class="brand-icon" aria-hidden="true"></span> Photo Privacy Detective</a><span class="local-pill">Local processing · No uploads</span></header>
+<body><a class="skip" href="#workspace">Skip to photo workspace</a><header><a class="brand" href="./"><span class="brand-icon" aria-hidden="true"></span> Photo Privacy Detective</a><span class="local-pill">Local processing · No uploads</span></header>
 <main><section class="intro"><div><h1>Discover what your<br>photos <em>reveal.</em></h1><p class="lede">Inspect hidden details, cover visible information, and verify a fresh copy before sharing.</p></div>
 <aside class="guide">
   <div class="print-mat"><img src="assets/practice-certificate.jpg" width="1000" height="650" alt="Practice certificate with a fictional participant name"></div>
   <div class="guide-body"><h2>Shared certificates</h2><p>Practice covering a visible name or ID.</p>
   <button id="certificate">Try a practice certificate</button></div>
 </aside></section>
-<ol class="steps" aria-label="Your progress"><li id="step-inspect" aria-current="step">Inspect</li><li id="step-clean">Clean</li><li id="step-verify">Verify</li></ol>
+<ol id="workspace" tabindex="-1" class="steps" aria-label="Your progress"><li id="step-inspect" aria-current="step">Inspect</li><li id="step-clean">Clean</li><li id="step-verify">Verify</li></ol>
 <p id="status" role="status" aria-live="polite">Ready when you are. Your photo stays on this device.</p>
 <section id="upload" class="upload panel">
   <div><h2>Inspect a JPEG</h2><p>Drop one photo here or choose a file.</p>

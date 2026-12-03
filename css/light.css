@@ -99,3 +99,20 @@ header { padding-block: 17px; }
 #comparison { max-height: 26rem; border: 1px solid var(--line); border-radius: 10px; }
 #comparison th { position: sticky; top: 0; background: #e4eee6; color: var(--text); }
 #comparison tr:nth-child(even) td { background: #f6f7f1; }
+
+.skip { position: absolute; left: 12px; top: -8rem; padding: 10px 16px; z-index: 3; background: var(--text); color: white; border-radius: 8px; }
+.skip:focus { top: 10px; }
+@media (max-width: 760px) {
+  .upload { flex-direction: column; align-items: stretch; }
+  .risk-workspace { grid-template-columns: 1fr; }
+  #risk-list { max-height: none; }
+  .risk-panel, #export { padding: 16px; }
+  .print-mat img { width: 150px; }
+}
+@media (max-width: 420px) {
+  .cards { grid-template-columns: 1fr; }
+  .steps { width: 100%; }
+  .steps li { padding-inline: 8px; }
+  .upload-actions button { flex: 1 1 auto; }
+  .guide-body button { min-height: 44px; }
+}
