@@ -76,3 +76,12 @@ header { padding-block: 17px; }
 .steps li { text-align: center; border: 0; padding: 5px 20px; font-weight: 600; font-size: .9rem; }
 .steps li[aria-current] { background: var(--teal); color: white; border-radius: 8px; }
 #status { font-size: .95rem; margin-bottom: 12px; }
+
+.risk-workspace { display: grid; grid-template-columns: minmax(0,1.45fr) minmax(235px,1fr); gap: 16px; align-items: start; }
+.risk-image { background: #e4ebe3; border: 1px solid var(--line); border-radius: 12px; padding: 10px; }
+#risk-preview { margin: auto; }
+#risk-list { display: grid; grid-template-columns: 1fr; max-height: 65vh; overflow-y: auto; margin: 0; }
+#risk-list li { border: 1px solid #e0d5bd; border-left: 4px solid var(--amber); background: #fffaf0; }
+#risk-list p { margin: 5px 0 10px; }
+#risk-list button:disabled { cursor: default; opacity: 1; background: var(--mint); color: var(--text); }
+.risk-workspace:has(#risk-list:empty) { grid-template-columns: 1fr; }
