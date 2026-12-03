@@ -93,3 +93,9 @@ header { padding-block: 17px; }
 .card[data-state="error"] { border-top-color: #994829; }
 .card .value { font-size: .93rem; }
 .preview figcaption { padding: 12px 8px; }
+
+.clean-panel { border-left: 4px solid var(--teal); }
+#export .export-grid { padding: 16px; border-radius: 12px; background: #edf3eb; }
+#comparison { max-height: 26rem; border: 1px solid var(--line); border-radius: 10px; }
+#comparison th { position: sticky; top: 0; background: #e4eee6; color: var(--text); }
+#comparison tr:nth-child(even) td { background: #f6f7f1; }
