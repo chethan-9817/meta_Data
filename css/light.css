@@ -71,3 +71,8 @@ header { padding-block: 17px; }
 .upload-actions { flex-shrink: 0; gap: 9px; }
 .upload-actions button { padding: 12px 19px; }
 .upload.drag { background: #dbf0df; outline: 3px solid var(--teal); outline-offset: -4px; }
+
+.steps { gap: 0; width: fit-content; background: #e6ece4; border: 1px solid var(--line); border-radius: 12px; padding: 4px; }
+.steps li { text-align: center; border: 0; padding: 5px 20px; font-weight: 600; font-size: .9rem; }
+.steps li[aria-current] { background: var(--teal); color: white; border-radius: 8px; }
+#status { font-size: .95rem; margin-bottom: 12px; }
