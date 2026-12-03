@@ -74,6 +74,12 @@ export function createEditor(onChange) {
   };
   undo.onclick = () => { boxes.pop(); update(); };
   return {
+    cover(box) {
+      if (!bitmap || controls.disabled) return;
+      const {x,y,width,height}=box;
+      boxes.push({x,y,width,height});
+      update();
+    },
     get boxes() { return boxes.slice(); },
     setImage(image) {
       bitmap = image;

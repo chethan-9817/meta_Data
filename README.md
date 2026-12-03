@@ -78,3 +78,11 @@ See `TESTING.md` for executed checks and remaining verification limits.
 ## Shared certificates and visible covers
 
 Choose **Try a practice certificate** to open a fictional JPEG with a visible name and ID. Its missing camera fields are expected. On any inspected JPEG, open **Cover visible details**. Drag over the information or enter position and size as percentages and choose **Add cover**. Undo removes the most recent box. Export after the last edit and inspect the output preview. Each cover is drawn on the full-size, oriented pixels before JPEG encoding. The app does not identify text or QR codes automatically.
+
+## Review visible clues before posting
+
+After a JPEG decodes, a local worker checks an oriented preview (up to 960 px on its longest side) for frontal faces, a QR code and horizontal text-like regions. Numbered outlines match the explanations in the review list. Choose **Cover area** to add an opaque cover to your export, or draw a larger box in the editor. Undo is available there. A suggestion by itself changes no pixels. Inspect the exported preview before sharing.
+
+The scanner cannot identify people or determine the meaning of printed words. Names, signs, plates and document IDs are examples to look for inside possible text. Repeated textures can trigger a suggestion. Distant faces, small or rotated text, multiple codes, reflections and landmarks can be missed. Only the first decoded QR code is reported. The interface does not display, navigate to or retain QR payloads. Visual checks work independently of EXIF.
+
+Local dependencies in vendor/visible are jsfeat and its BBF frontal-face cascade (inspirit/jsfeat, commit 4c7b336bbeeb26e6cd4cdf3c7d414abe273846f3, MIT) and jsQR (cozmo/jsQR, commit 8e6a036beafa7053dd44b1b76ac578d22b1b3311, Apache 2.0). License texts are bundled beside the scripts. Text-region grouping is implemented in js/text-regions.js.

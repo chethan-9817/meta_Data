@@ -1,3 +1,4 @@
+import {createReview} from './visible-review.js';
 import {createEditor} from './redaction.js';
 import {validateJPEG,inspect,find} from './metadata.js';
 import {decode,clean} from './cleaner.js';
@@ -5,6 +6,7 @@ import {$,size,status,step,renderMetadata,comparison} from './ui.js';
 let state=null, busy=false, urls=[];
 const editor = createEditor(() => {
   if (!state) return;
+  review.render();
   if (state.exportURL) {
     URL.revokeObjectURL(state.exportURL);
     urls = urls.filter(value => value !== state.exportURL);
@@ -16,9 +18,10 @@ const editor = createEditor(() => {
   $('download').removeAttribute('href');
   step('clean');
 });
+const review = createReview(editor);
 const controls=['choose','sample','certificate','reveal','clean','reset'];
 function setBusy(value){busy=value;$('cover-controls').disabled=value;controls.forEach(id=>$(id).disabled=value);$('clean').disabled=value || !state || !!state.scanError;$('results').setAttribute('aria-busy',String(value));}
-function release(){editor.setImage(null);$('editor').open=false;if(state?.bitmap)state.bitmap.close();urls.forEach(url=>URL.revokeObjectURL(url));urls=[];state=null;['original','export-preview'].forEach(id=>$(id).removeAttribute('src'));$('download').removeAttribute('href');$('download').hidden=true;}
+function release(){review.clear();editor.setImage(null);$('editor').open=false;if(state?.bitmap)state.bitmap.close();urls.forEach(url=>URL.revokeObjectURL(url));urls=[];state=null;['original','export-preview'].forEach(id=>$(id).removeAttribute('src'));$('download').removeAttribute('href');$('download').hidden=true;}
 function url(blob){const value=URL.createObjectURL(blob);urls.push(value);return value;}
 function reset(){release();$('results').hidden=$('export').hidden=$('challenge').hidden=true;$('upload').hidden=false;$('file').value='';step('inspect');status('Ready when you are. Your photo stays on this device.');$('choose').focus();}
 async function select(file,demo=false){
@@ -27,9 +30,11 @@ async function select(file,demo=false){
     await validateJPEG(file);const bitmap=await decode(file);state={file,bitmap,tags:{}};editor.setImage(bitmap);
     $('original').src=url(file);$('filename').textContent=file.name;$('file-info').textContent=`JPEG · ${bitmap.width} × ${bitmap.height} px · ${size(file.size)}`;$('demo-label').textContent=demo?'DEMONSTRATION · synthetic metadata · fictional camera · GPS 0°, 0° in the ocean':'';
     $('upload').hidden=true;$('results').hidden=false;status('Reading supported metadata on this device…');
+    const visualScan = review.scan(bitmap);
     try{state.tags=await inspect(file);renderMetadata(state.tags);status('Inspection complete. Review the findings below.');step('clean');
       if(demo){const guesses=[...$('challenge').querySelectorAll('input:checked')].map(x=>x.value);const actual={device:!!find(state.tags,'Model'),date:!!find(state.tags,'DateTimeOriginal'),gps:!!find(state.tags,'GPSLatitude'),password:false};const correct=Object.keys(actual).filter(k=>guesses.includes(k)===actual[k]).length;$('answer').textContent=`You matched ${correct} of 4 answers. The actual scan found a fictional camera, a capture time and synthetic GPS at 0°, 0°. No password is included in this demonstration. Metadata is not always visible in the picture.`;}
     }catch(error){state.scanError=error.message;renderMetadata({},error.message);status(error.message,true);}
+    await visualScan;
   }catch(error){release();$('upload').hidden=false;status(error.message,true);}
   finally{setBusy(false);$('clean').disabled=!state || !!state.scanError;$('file').value='';}
 }

@@ -7,7 +7,7 @@ export function step(name){for(const s of ['inspect','clean','verify']){$('step-
 export function table(headers,rows){const table=document.createElement('table');const head=document.createElement('thead');const tr=document.createElement('tr');headers.forEach(h=>{const th=node('th',h);th.scope='col';tr.append(th);});head.append(tr);table.append(head);const body=document.createElement('tbody');for(const row of rows){const tr=document.createElement('tr');row.forEach(c=>tr.append(node('td',c)));body.append(tr);}table.append(body);return table;}
 export function renderMetadata(tags,error){
   $('cards').replaceChildren();
-  for(const group of categories){const card=node('article','','card');card.append(node('h3',group.title));const values=group.keys.map(key=>{const value=find(tags,key);return value===undefined?null:key+': '+value;}).filter(Boolean);card.append(node('div',error?'Unavailable — scan failed':values.join('\n')||'Not found','value'),node('p',group.help));$('cards').append(card);}
+  for(const group of categories){const card=node('article','','card');card.append(node('h3',group.title));const values=group.keys.map(key=>{const value=find(tags,key);return value===undefined?null:key+': '+value;}).filter(Boolean);card.dataset.state=error?'error':values.length?'found':'absent';card.append(node('div',error?'Unavailable — scan failed':values.join('\n')||'Not found','value'),node('p',group.help));$('cards').append(card);}
   $('details').replaceChildren(error?node('p','Unavailable: '+error):table(['Field','Parsed value'],Object.entries(flatten(tags))));
   $('findings').replaceChildren();
   if(error){$('findings').append(node('li','Inspection failed. Missing results cannot be interpreted as absent metadata.'));return;}
