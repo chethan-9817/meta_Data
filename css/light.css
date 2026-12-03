@@ -64,3 +64,10 @@ header { padding-block: 17px; }
 .guide-body h2 { font-size: 1.3rem; margin: 0; }
 .guide-body p { margin: 4px 0 10px; }
 .guide-body button { padding: 8px 12px; font-size: .88rem; }
+
+.upload { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 26px 30px; border: 1px dashed #769e8e; background: #fffefa; }
+.upload h2, .upload p { margin: 0 0 5px; }
+.upload .muted { margin-top: 12px; }
+.upload-actions { flex-shrink: 0; gap: 9px; }
+.upload-actions button { padding: 12px 19px; }
+.upload.drag { background: #dbf0df; outline: 3px solid var(--teal); outline-offset: -4px; }
