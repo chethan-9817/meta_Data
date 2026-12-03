@@ -41,3 +41,16 @@ button:hover, .button:hover { filter: brightness(.95); }
   .intro h1 { font-size: 42px; }
 }
 /* Accessible findings match numbered marks on the photo. */ #risk-preview{display:block;max-width:100%;height:auto;max-height:65vh;margin:1rem auto} #risk-list{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:12px} #risk-list li{padding:16px;background:#f6f7ef;border-radius:12px} #risk-list p{font-size:14px} #risk-status{font-weight:600}
+
+:root {
+  --bg: #f6f6ef; --panel: #fffefa; --teal: #116454;
+  --text: #183c36; --muted: #4d655f; --line: #cbd8cf;
+  --mint: #deece5; --amber: #f1bc66;
+}
+body { background: var(--bg); }
+header { padding-block: 17px; }
+.brand { letter-spacing: -.035em; font-size: 1.1rem; }
+.brand-icon { position: relative; width: 33px; height: 33px; border-radius: 9px; background: var(--text); }
+.brand-icon::before { content: ""; position: absolute; inset: 7px; border: 2px solid #e3f4d8; border-radius: 50%; }
+.brand-icon::after { content: ""; position: absolute; width: 5px; height: 5px; background: var(--amber); border-radius: 50%; right: 6px; top: 6px; }
+.panel { box-shadow: 0 5px 18px rgb(36 65 48 / 5%); border-radius: 16px; }
