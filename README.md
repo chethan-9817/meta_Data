@@ -86,3 +86,7 @@ After a JPEG decodes, a local worker checks an oriented preview (up to 960 px on
 The scanner cannot identify people or determine the meaning of printed words. Names, signs, plates and document IDs are examples to look for inside possible text. Repeated textures can trigger a suggestion. Distant faces, small or rotated text, multiple codes, reflections and landmarks can be missed. Only the first decoded QR code is reported. The interface does not display, navigate to or retain QR payloads. Visual checks work independently of EXIF.
 
 Local dependencies in vendor/visible are jsfeat and its BBF frontal-face cascade (inspirit/jsfeat, commit 4c7b336bbeeb26e6cd4cdf3c7d414abe273846f3, MIT) and jsQR (cozmo/jsQR, commit 8e6a036beafa7053dd44b1b76ac578d22b1b3311, Apache 2.0). License texts are bundled beside the scripts. Text-region grouping is implemented in js/text-regions.js.
+
+## Cleanup plan and verification report
+
+Open **Preview cleanup plan** to inspect the planned output dimensions and selected covers. After creating a cleaned copy, download the JSON verification report beside the JPEG. Counts are computed from both actual scans. A field present in both scans may have a different value. Editing a cover invalidates the previous report. The preview and report are browser-only adaptations inspired by the dry-run and JSON reporting workflows in [Metadata Cleaner](https://github.com/sandy-sp/metadata-cleaner).

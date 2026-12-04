@@ -1,0 +1,11 @@
+import assert from 'node:assert/strict';
+import {makeReport} from '../js/cleanup-summary.js';
+const before = {gps:{latitude:'sensitive coordinate'}, jfif:{version:1}};
+const after = {jfif:{version:2, resolution:96}};
+const report = makeReport(before, after, 12000, 9000, 2);
+assert.deepEqual(report.fields, {original:2,exported:2,absentFromCopy:1,presentInBoth:1,onlyInCopy:1});
+assert.equal(report.coverCount,2);
+assert(!JSON.stringify(report).includes('latitude'));
+assert(!JSON.stringify(report).includes('sensitive coordinate'));
+assert.equal(makeReport({}, {}, 10, 12, 0).fields.absentFromCopy,0);
+console.log('PASS: verified-report field accounting and metadata-value exclusion');
