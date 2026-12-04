@@ -51,3 +51,7 @@ For an end-to-end check, open the practice certificate, cover its name, create a
 ## Visible privacy review
 
 Ran python tests/check-visible.py against the actual worker scripts using decoded image pixels. A plain gray image yielded zero findings. An independently generated QR code was located at its expected coordinates. Generated lettering and text on the bundled practice certificate were localized at their expected positions. Existing metadata and cover-coordinate tests passed. These are functional checks on synthetic images, not measured real-world precision or recall. Frontal-face accuracy and the new UI-to-download flow have not been verified in a browser.
+
+## Audio, PDF and coordinate checks
+
+Run `python tests/check-formats.py` with Node 22+, @napi-rs/canvas available to Node and Python packages Pillow, PyMuPDF and imageio-ffmpeg. The test generates synthetic tagged audio and a two-page PDF, runs the application's parser/renderer/exporter with a native canvas test adapter, and independently checks the result with PyMuPDF and FFmpeg. Verified a cropped, already-rotated page with an additional quarter turn, target cover pixels, unchanged second-page content, preserved physical dimensions, absent source text/metadata and identical decoded audio. Also checked normalized pointer coordinates at two display sizes and rejected changed audio payloads. These automated format and geometry tests do not establish full browser UI compatibility.

@@ -90,3 +90,11 @@ Local dependencies in vendor/visible are jsfeat and its BBF frontal-face cascade
 ## Cleanup plan and verification report
 
 Open **Preview cleanup plan** to inspect the planned output dimensions and selected covers. After creating a cleaned copy, download the JSON verification report beside the JPEG. Counts are computed from both actual scans. A field present in both scans may have a different value. Editing a cover invalidates the previous report. The preview and report are browser-only adaptations inspired by the dry-run and JSON reporting workflows in [Metadata Cleaner](https://github.com/sandy-sp/metadata-cleaner).
+
+## Audio and PDF workspace
+
+Open **Clean an audio file or PDF document** on the home screen (or visit `/files.html`). Processing is local and limited to 20 MiB per file. Audio supports integer PCM WAV and standard Layer III MP3 frames. The cleaner rebuilds PCM WAV with its format and samples, or removes leading ID3v2 and trailing ID3v1 tags from MP3. It re-parses the exported bytes and compares the audio payload before offering a download. Unsupported layouts, including other trailing MP3 tag formats, are rejected. Speech and in-frame encoder data remain.
+
+PDFs support up to 20 pages. Choose a page, drag or enter a cover, and use Rotate or Undo as needed. Covers use fractions of each displayed page. A clockwise turn maps a rectangle to (1 - top - height, left, height, width). The viewport honors the source crop and rotation. Export renders reviewed pages (up to 1,800 pixels on the longer edge), paints covers into the pixels, and writes a fresh image-only PDF. The copy loses searchability, digital signatures, attachments, interactive forms and accessibility structure. Review all pages for rendering differences. Password-protected PDFs are unsupported.
+
+The verifier reopens the PDF, checks page count and dimensions, checks for supported document metadata and selectable text, renders every page and samples the center of sufficiently large covers. Standard document properties and XMP presence are inspected on input. Bundled renderer: Mozilla PDF.js 4.10.38 (Apache-2.0), in vendor/pdfjs, from the versioned cdnjs distribution. It runs locally with dynamic code evaluation disabled. The photo-specific detection tools remain available in the JPEG workspace.
