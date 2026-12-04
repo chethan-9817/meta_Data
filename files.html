@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self' blob: data:; worker-src 'self' blob:; img-src 'self' blob: data:; media-src 'self' blob:; connect-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Clean audio and PDFs · Photo Privacy Detective</title><link rel="stylesheet" href="css/styles.css"><link rel="stylesheet" href="css/light.css"><link rel="stylesheet" href="css/files.css"><script type="module" src="js/files.js"></script></head>
+<body><header><a class="brand" href="./"><span class="brand-icon" aria-hidden="true"></span> Photo Privacy Detective</a><a href="index.html">Photo workspace</a></header>
+<main><h1>Clean audio and PDFs</h1><p>Inspect a file, choose what to cover, and download a checked copy. Files stay on this device.</p>
+<div class="panel"><label for="file"><strong>Choose a PDF, WAV or MP3</strong></label><p>Up to 20 MiB per file. PDFs may have up to 20 pages. Audio supports integer PCM WAV and standard MPEG Layer III frames.</p><input id="file" type="file" accept=".pdf,.wav,.mp3,application/pdf,audio/wav,audio/mpeg"></div>
+<p id="status" role="status" aria-live="polite">Choose a file to begin.</p>
+<section id="inspected" class="panel" hidden><h2 id="filename"></h2><p id="details"></p><h3>Source metadata</h3><ul id="metadata"></ul></section>
+<section id="pdf" class="panel" hidden><h2>Review PDF pages</h2>
+<p>The copy contains page images. Selectable text, links, form controls, signatures, attachments and accessibility tags are lost. Check every page, especially unusual fonts or complex graphics.</p>
+<div class="actions"><button id="prev">Previous page</button><strong id="page-label"></strong><button id="next">Next page</button><button id="rotate">Rotate 90°</button></div>
+<p>Drag across a name or ID, or enter percentages below. Covers follow their page when rotated or resized.</p>
+<canvas id="page-canvas" aria-label="Current page with visible covers"></canvas>
+<fieldset id="cover-fields"><legend>Position a cover on this page</legend>
+<label>Left % <input id="x" type="number" value="20" min="0" max="99.9" step="any"></label>
+<label>Top % <input id="y" type="number" value="40" min="0" max="99.9" step="any"></label>
+<label>Width % <input id="w" type="number" value="60" min="0.1" max="100" step="any"></label>
+<label>Height % <input id="h" type="number" value="15" min="0.1" max="100" step="any"></label>
+<button id="add">Add cover</button><button id="undo">Undo last cover</button></fieldset><p id="cover-count" role="status"></p></section>
+<section id="audio" class="panel" hidden><h2>Listen to the original</h2><audio id="original" controls></audio><p>Spoken names and other audible details remain. WAV export keeps the PCM samples. MP3 export keeps complete audio frames, including any encoder information inside them.</p></section>
+<button class="primary" id="export" hidden>Create and verify copy</button>
+<section id="result" class="panel" hidden><h2>Verified copy</h2><p id="outcome"></p><audio id="clean-player" controls hidden></audio><a id="download" class="button primary">Download cleaned file</a></section>
+</main></body></html>
